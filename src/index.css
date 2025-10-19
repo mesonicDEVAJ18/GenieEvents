@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 345 55% 92%;
+    --foreground: 350 65% 22%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 350 65% 22%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 350 65% 22%;
+
+    --primary: 343 88% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 348 75% 48%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 345 45% 88%;
+    --muted-foreground: 350 40% 40%;
+
+    --accent: 350 65% 28%;
+    --accent-foreground: 345 55% 92%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 345 40% 85%;
+    --input: 345 40% 85%;
+    --ring: 343 88% 42%;
+
+    --radius: 1rem;
+
+    /* Custom luxury tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(343 88% 48%), hsl(350 75% 35%));
+    --gradient-overlay: linear-gradient(180deg, rgba(198, 15, 72, 0.08), rgba(100, 25, 36, 0.18));
+    --gradient-metallic: linear-gradient(135deg, hsl(343 88% 52%), hsl(348 82% 42%), hsl(350 75% 30%));
+    --shadow-soft: 0 4px 24px rgba(198, 15, 72, 0.12);
+    --shadow-elevated: 0 12px 48px rgba(198, 15, 72, 0.20), 0 4px 16px rgba(100, 25, 36, 0.15);
+    --shadow-dramatic: 0 20px 60px rgba(198, 15, 72, 0.28), 0 8px 24px rgba(100, 25, 36, 0.20);
+    --glass-bg: rgba(255, 245, 248, 0.75);
+    --glass-border: rgba(198, 15, 72, 0.25);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-serif antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .font-script {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-overlay {
+    background: var(--gradient-overlay);
+  }
+
+  .gradient-metallic {
+    background: var(--gradient-metallic);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-dramatic {
+    box-shadow: var(--shadow-dramatic);
+  }
+
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+  }
+
+  .text-gradient {
+    background: var(--gradient-metallic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
